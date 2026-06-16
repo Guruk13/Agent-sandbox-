@@ -1,0 +1,4 @@
+# Ignore build artifacts but keep the directory structure
+target/
+*.rs.bk
+Cargo.lock
