@@ -6,13 +6,13 @@ A Podman-based Rust development sandbox with the Pi AI coding agent pre-installe
 
 ```bash
 # Build the image
-podman build -t rust-sandbox .
+podman build -t vibe-sandbox .
 
 # Enter the sandbox (launches pi agent)
-podman run -it --rm -v $(pwd):/workspace:Z -w /workspace rust-sandbox pi
+podman run -it --rm -v $(pwd):/workspace:Z -w /workspace vibe-sandbox pi
 
 # Or drop into bash
-podman run -it --rm -v $(pwd):/workspace:Z -w /workspace rust-sandbox /bin/bash
+podman run -it --rm -v $(pwd):/workspace:Z -w /workspace vibe-sandbox /bin/bash
 ```
 
 ## What's Included

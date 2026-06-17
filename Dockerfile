@@ -49,15 +49,14 @@ RUN . "$HOME/.cargo/env" && \
 
 
 # Install ponytail
-WORKDIR $HOME/.pi 
 RUN pi install git:github.com/DietrichGebert/ponytail
+WORKDIR /home/${USER}/.pi/agent/git/github.com/DietrichGebert/ponytail/
+
 # Ponytail extension runs on more "permissive" agents , which oftenly use node as runtime. Pi_agent_rust embeds the lightweight quickjs runtime which has some incompatibilities with node. Boa should replace it , as much as Fabrice Bellard can be loved. 
 RUN find . -name "*.js" -exec sed -i 's|^#!/usr/bin/env node|//#!/usr/bin/env node|' {} +
 RUN find . -type f -name '*.js' -exec sed -i "s/['\"]node:[a-zA-Z_/]*['\"]/'std'/g" {} +
 # Set working directory to the mounted volume
 WORKDIR /workspace
-# Default command: launch pi agent
-CMD ["pi"]
 
 
 

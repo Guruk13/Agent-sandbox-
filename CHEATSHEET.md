@@ -16,24 +16,24 @@ export SANDBOX_DIR="/path/to/your/vibespace"
 alias sandbox-build="podman build -t rust-sandbox $SANDBOX_DIR"
 
 # Enter the sandbox - launches pi agent
-alias sandbox-enter="podman run -it --rm -v $SANDBOX_DIR:/workspace:Z -w /workspace rust-sandbox pi"
+alias sandbox-enter="podman run -it --rm -v $SANDBOX_DIR:/workspace:Z -w /workspace vibe-sandbox pi"
 
 # Enter with bash shell instead of pi
-alias sandbox-bash="podman run -it --rm -v $SANDBOX_DIR:/workspace:Z -w /workspace rust-sandbox /bin/bash"
+alias sandbox-bash="podman run -it --rm -v $SANDBOX_DIR:/workspace:Z -w /workspace vibe-sandbox /bin/bash"
 
 # Run a single command in the sandbox
 sandbox-run() {
-    podman run --rm -v "$SANDBOX_DIR:/workspace:Z" -w /workspace rust-sandbox "$@"
+    podman run --rm -v "$SANDBOX_DIR:/workspace:Z" -w /workspace vibe-sandbox "$@"
 }
 
 # Run cargo commands in the sandbox
 sandbox-cargo() {
-    podman run --rm -v "$SANDBOX_DIR:/workspace:Z" -w /workspace rust-sandbox cargo "$@"
+    podman run --rm -v "$SANDBOX_DIR:/workspace:Z" -w /workspace vibe-sandbox cargo "$@"
 }
 
 # Run pi with arguments
 sandbox-pi() {
-    podman run -it --rm -v "$SANDBOX_DIR:/workspace:Z" -w /workspace rust-sandbox pi "$@"
+    podman run -it --rm -v "$SANDBOX_DIR:/workspace:Z" -w /workspace vibe-sandbox pi "$@"
 }
 ```
 
