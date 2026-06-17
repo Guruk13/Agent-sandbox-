@@ -1,0 +1,12 @@
+{
+  "providers": {
+    "alibaba": {
+      "baseUrl": "https://ws-azeqlusim7s4dxhe.eu-central-1.maas.aliyuncs.com/compatible-mode/v1",
+      "api": "openai-completions",
+      "apiKey": "sk-.yourwalletiscrying",
+      "models": [
+        { "id": "qwen3.7-max-2026-06-08" },
+      ]
+    }
+  }
+}

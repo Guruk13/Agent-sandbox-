@@ -1,2 +1,1 @@
-Use the project directory as your root for contexts.
-When working on a project and you deem you completed a task, commit with a prefixed message "$USER's pi agent: [MESSAGE]"
+Before anything else, ask which project from the project directory you should contextualize on. Ignore everything else in this directory and other projects.  
