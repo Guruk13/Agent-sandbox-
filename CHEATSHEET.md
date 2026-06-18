@@ -9,18 +9,14 @@ Add these aliases to your shell config (`~/.bashrc`, `~/.zshrc`, or `~/.profile`
 # Rust Sandbox Shortcuts (Podman)
 # ============================================
 
-# Path to sandbox directory (adjust as needed), run it in the project's directory 
-export SANDBOX_DIR="/path/to/your/vibespace"
 
 # Build the sandbox container
 alias sandbox-build="podman build -t rust-sandbox $SANDBOX_DIR"
 
 # Enter the sandbox - launches pi agent
-alias sandbox-enter="podman run -it --rm -v $SANDBOX_DIR:/workspace:Z -w /workspace vibe-sandbox pi"
-
+alias sandbox-enter="podman exec -it   -w /workspace vibe-sandbox pi"
 # Enter with bash shell instead of pi
-alias sandbox-bash="podman run -it --rm -v $SANDBOX_DIR:/workspace:Z -w /workspace vibe-sandbox /bin/bash"
-
+alias sandbox-bash="podman exec -it  -w /workspace vibe-sandbox /bin/bash"
 # Run a single command in the sandbox
 sandbox-run() {
     podman run --rm -v "$SANDBOX_DIR:/workspace:Z" -w /workspace vibe-sandbox "$@"

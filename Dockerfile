@@ -46,8 +46,6 @@ RUN . "$HOME/.cargo/env" && \
 
 
 
-
-
 # Install ponytail
 RUN pi install git:github.com/DietrichGebert/ponytail
 WORKDIR /home/${USER}/.pi/agent/git/github.com/DietrichGebert/ponytail/
