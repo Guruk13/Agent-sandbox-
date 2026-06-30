@@ -6,9 +6,18 @@ services:
       dockerfile: Dockerfile
     container_name: vibe-sandbox
     volumes:
-      - .:/workspace
+      - .:/workspace:Z
+    userns_mode: "keep-id"
     stdin_open: true
     tty: true
     working_dir: /workspace
     env_file:
       - .env
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"        # Max 50% of one CPU core
+          memory: 512M
+        reservations:
+          cpus: "0.5"        # Guaranteed minimum
+          memory: 256M
